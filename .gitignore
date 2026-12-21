@@ -1,0 +1,11 @@
+venv/
+.env
+__pycache__/
+*.pyc
+.vscode/
+PASSWORDS.txt
+uploads/*
+!uploads/.gitkeep
+generated_reports/*
+!generated_reports/.gitkeep
+models/saved_model/*.joblib

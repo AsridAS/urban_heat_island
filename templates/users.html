@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}User Management{% endblock %}
+{% block content %}
+<h3>User Management</h3>
+
+<div class="card p-3 mb-4">
+  <h5>Create municipality account</h5>
+  <form method="POST" action="{{ url_for('users.create_user') }}" class="row g-2">
+    <div class="col-md-3"><input class="form-control" name="full_name" placeholder="Full name" required></div>
+    <div class="col-md-2"><input class="form-control" name="username" placeholder="Username" required></div>
+    <div class="col-md-3"><input class="form-control" type="email" name="email" placeholder="Email" required></div>
+    <div class="col-md-2"><input class="form-control" type="password" name="password" placeholder="Password (8+)" required></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Create</button></div>
+  </form>
+</div>
+
+<div class="card p-3">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Last login</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for u in users %}
+        <tr>
+          <td>{{ u.full_name }}</td><td>{{ u.username }}</td><td>{{ u.email }}</td>
+          <td>{{ u.role }}</td>
+          <td>{% if u.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-secondary">Disabled</span>{% endif %}</td>
+          <td>{{ u.last_login or '-' }}</td>
+          <td>
+            {% if u.role == 'municipality' %}
+            <form method="POST" action="{{ url_for('users.toggle_user', user_id=u.user_id) }}" class="d-inline">
+              <button class="btn btn-sm btn-outline-secondary">{{ 'Disable' if u.is_active else 'Enable' }}</button>
+            </form>
+            <form method="POST" action="{{ url_for('users.reset_password', user_id=u.user_id) }}" class="d-inline">
+              <input type="password" name="password" placeholder="New password" class="form-control form-control-sm d-inline-block" style="width:140px" required>
+              <button class="btn btn-sm btn-outline-primary">Reset</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
